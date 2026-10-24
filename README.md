@@ -89,8 +89,8 @@ rows, admins see all.
 
 **Conventions chosen where the brief was silent**
 
-- Email confirmation is auto-confirm (signup signs the user straight in) and
-  leaked-password protection (HIBP) is enabled.
+- Email confirmation was auto-confirm during development. The deployed demo now
+  requires it (checked 25 Oct 2026). Leaked-password protection (HIBP) is enabled.
 - `has_role` keeps `EXECUTE` for `authenticated` because RLS policies depend on it;
   `handle_new_user` / `set_updated_at` are revoked from all client roles.
 - Forgot-password always returns the same neutral confirmation so account
@@ -158,6 +158,6 @@ and exposes `refreshRoles()`, so a role granted in the database appears after a
 refresh without restarting the app. The sidebar "Security" section renders only
 for admins.
 
-> ⚠️ **Email confirmation is disabled (auto-confirm) for development.** It must
-> be re-enabled in the backend auth settings before any public deployment,
+> **Email confirmation is enabled on the deployed demo** (checked 25 Oct 2026). If you
+> deploy your own copy, keep **Confirm email** turned on in the backend auth settings,
 > otherwise anyone can register with an address they do not own.
