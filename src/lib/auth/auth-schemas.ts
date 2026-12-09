@@ -97,7 +97,7 @@ export const registerSchema = z
       .max(72)
       .refine((value) => passwordScore(value) >= 3, "Add upper/lower case, a number or a symbol"),
     confirmPassword: z.string().min(1, "Confirm your password"),
-    terms: z.literal(true, { errorMap: () => ({ message: "You must accept the terms" }) }),
+    terms: z.literal(true, { error: "You must accept the terms" }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     path: ["confirmPassword"],
