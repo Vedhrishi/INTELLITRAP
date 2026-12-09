@@ -280,7 +280,7 @@ export const logVisitorEvent = createServerFn({ method: "POST" })
         visitor_id: token,
         event_type: z.enum(eventTypes),
         page_path: z.string().max(300).optional(),
-        event_data: z.record(z.unknown()).optional().default({}),
+        event_data: z.record(z.string(), z.unknown()).optional().default({}),
       })
       .parse(input),
   )
